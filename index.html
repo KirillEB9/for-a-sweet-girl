@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff5f5">
+  <title>Немного красоты в твой день ♡</title>
+  <style>
+    :root {
+      --rose: #c77d89;
+      --deep: #80545d;
+      --ink: #684c50;
+      --paper: #fffaf8;
+      --blush: #f8e5e6;
+      --line: rgba(158, 105, 115, .18);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(246, 211, 216, .55), transparent 26rem),
+        radial-gradient(circle at 90% 65%, rgba(250, 225, 224, .6), transparent 28rem),
+        #fff8f6;
+      min-height: 100vh;
+    }
+    button { font: inherit; }
+    .page {
+      width: min(100% - 32px, 850px);
+      margin: 0 auto;
+      padding: 24px 0 50px;
+    }
+    .topline {
+      text-align: center;
+      color: #ae7b82;
+      font: 11px/1.5 Arial, sans-serif;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      margin: 12px 0 24px;
+    }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: clamp(32px, 7vw, 70px) 22px 42px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: rgba(255, 252, 250, .78);
+      box-shadow: 0 18px 55px rgba(132, 83, 91, .08);
+    }
+    .hero::before, .hero::after {
+      content: "✿";
+      position: absolute;
+      color: #e8b9bf;
+      opacity: .6;
+      font-size: 42px;
+      animation: drift 7s ease-in-out infinite;
+    }
+    .hero::before { left: 7%; top: 12%; }
+    .hero::after { right: 8%; bottom: 12%; font-size: 32px; animation-delay: -3s; }
+    .eyebrow {
+      color: #b47c85;
+      font: 11px Arial, sans-serif;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 15px 0 12px;
+      color: var(--deep);
+      font-size: clamp(36px, 8vw, 64px);
+      font-weight: 400;
+      line-height: 1.05;
+      font-style: italic;
+    }
+    .subtitle {
+      max-width: 470px;
+      margin: 0 auto;
+      color: #97747a;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    .bouquet {
+      width: min(100%, 410px);
+      display: block;
+      margin: 22px auto 12px;
+      filter: drop-shadow(0 14px 18px rgba(160, 105, 112, .12));
+      animation: float 5s ease-in-out infinite;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 1px solid #d9aab0;
+      border-radius: 999px;
+      padding: 13px 24px;
+      margin-top: 14px;
+      background: #f6e1e3;
+      color: #80545d;
+      cursor: pointer;
+      transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
+      box-shadow: 0 7px 18px rgba(171, 113, 122, .12);
+    }
+    .button:hover { transform: translateY(-2px); background: #f2d5d9; box-shadow: 0 10px 22px rgba(171, 113, 122, .17); }
+    .button:focus-visible { outline: 3px solid #bd8790; outline-offset: 4px; }
+    .section {
+      margin-top: 22px;
+      padding: clamp(24px, 5vw, 42px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(255, 252, 250, .8);
+      text-align: center;
+    }
+    .section-label {
+      color: #b47c85;
+      font: 10px Arial, sans-serif;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin: 12px 0;
+      color: var(--deep);
+      font-size: clamp(27px, 5vw, 38px);
+      font-weight: 400;
+      font-style: italic;
+    }
+    .intro {
+      max-width: 550px;
+      margin: 0 auto;
+      color: #927278;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+    .letter {
+      max-width: 570px;
+      margin: 24px auto 0;
+      padding: 25px clamp(18px, 5vw, 38px);
+      background: linear-gradient(145deg, #fff8f5, #fff0f0);
+      border: 1px solid rgba(194, 143, 150, .25);
+      border-radius: 16px;
+      text-align: left;
+      box-shadow: 0 8px 24px rgba(130, 85, 92, .06);
+    }
+    .letter p {
+      margin: 0 0 15px;
+      font-size: 16px;
+      line-height: 1.85;
+    }
+    .letter p:last-child { margin-bottom: 0; }
+    .signature {
+      color: #a66f79;
+      font-style: italic;
+      text-align: right;
+    }
+    .hidden { display: none; }
+    .reveal { animation: appear .85s ease both; }
+    .final-note {
+      margin: 24px auto 0;
+      color: #a16e77;
+      font-size: 17px;
+      font-style: italic;
+    }
+    .tiny-heart { color: #d28e98; font-size: 19px; }
+    footer {
+      padding: 28px 10px 0;
+      text-align: center;
+      color: #b18b90;
+      font: 11px Arial, sans-serif;
+      letter-spacing: .08em;
+    }
+    .petal {
+      position: fixed;
+      top: -25px;
+      z-index: 5;
+      pointer-events: none;
+      color: #e5aeb7;
+      opacity: .7;
+      animation: fall linear forwards;
+    }
+    @keyframes float { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-8px) rotate(1deg); } }
+    @keyframes drift { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-10px) rotate(12deg); } }
+    @keyframes appear { from { opacity: 0; transform: translateY(13px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fall { to { transform: translate3d(var(--drift), 110vh, 0) rotate(380deg); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topline">30 декабря · маленький повод улыбнуться</div>
+
+    <section class="hero" aria-labelledby="main-title">
+      <div class="eyebrow">a little something for you</div>
+      <h1 id="main-title">Немного красоты<br>в твой день</h1>
+      <p class="subtitle">Есть люди, которые делают обычные дни чуточку приятнее. Сегодня хочется подарить немного приятного тебе.</p>
+
+      <svg class="bouquet" viewBox="0 0 460 300" role="img" aria-label="Нежный букет розовых цветов">
+        <defs>
+          <linearGradient id="wrap" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f4dadd"/><stop offset="1" stop-color="#e9c4ca"/></linearGradient>
+          <radialGradient id="petal"><stop stop-color="#fff0f0"/><stop offset="1" stop-color="#d98e9b"/></radialGradient>
+        </defs>
+        <path d="M135 158 Q230 185 325 158 L286 282 Q230 302 174 282Z" fill="url(#wrap)" stroke="#d9adb5" stroke-width="2"/>
+        <path d="M135 158 Q230 208 325 158 L309 183 Q230 224 151 183Z" fill="#f9e8e8" opacity=".9"/>
+        <g stroke="#77917b" stroke-width="4" fill="none" stroke-linecap="round">
+          <path d="M230 208 Q206 140 163 85"/><path d="M230 208 Q230 130 230 65"/><path d="M230 208 Q260 133 300 91"/><path d="M230 208 Q185 150 115 133"/><path d="M230 208 Q275 157 350 143"/>
+        </g>
+        <g fill="#89a58b">
+          <path d="M194 166 Q158 130 145 151 Q165 177 194 166Z"/><path d="M260 166 Q294 132 309 151 Q286 178 260 166Z"/><path d="M214 145 Q180 111 171 126 Q184 151 214 145Z"/>
+        </g>
+        <g fill="url(#petal)" stroke="#d58c98" stroke-width="1.2">
+          <g transform="translate(163 83)"><ellipse rx="18" ry="26" cy="-12"/><ellipse rx="18" ry="26" cy="12"/><ellipse rx="26" ry="18" cx="-12"/><ellipse rx="26" ry="18" cx="12"/><circle r="12" fill="#d88b98"/></g>
+          <g transform="translate(230 62)"><ellipse rx="18" ry="26" cy="-12"/><ellipse rx="18" ry="26" cy="12"/><ellipse rx="26" ry="18" cx="-12"/><ellipse rx="26" ry="18" cx="12"/><circle r="12" fill="#d88b98"/></g>
+          <g transform="translate(300 89)"><ellipse rx="18" ry="26" cy="-12"/><ellipse rx="18" ry="26" cy="12"/><ellipse rx="26" ry="18" cx="-12"/><ellipse rx="26" ry="18" cx="12"/><circle r="12" fill="#d88b98"/></g>
+          <g transform="translate(115 132) scale(.72)"><ellipse rx="18" ry="26" cy="-12"/><ellipse rx="18" ry="26" cy="12"/><ellipse rx="26" ry="18" cx="-12"/><ellipse rx="26" ry="18" cx="12"/><circle r="12" fill="#d88b98"/></g>
+          <g transform="translate(350 142) scale(.72)"><ellipse rx="18" ry="26" cy="-12"/><ellipse rx="18" ry="26" cy="12"/><ellipse rx="26" ry="18" cx="-12"/><ellipse rx="26" ry="18" cx="12"/><circle r="12" fill="#d88b98"/></g>
+        </g>
+        <path d="M195 206 Q230 224 265 206" fill="none" stroke="#c78d96" stroke-width="3"/>
+        <path d="M230 213 L215 238 L230 250 L245 238Z" fill="#d79aa4"/>
+      </svg>
+
+      <button class="button" id="openGift" type="button">Открыть маленький сюрприз <span aria-hidden="true">♡</span></button>
+    </section>
+
+    <section class="section hidden" id="wishSection" aria-live="polite">
+      <div class="section-label">a note for you</div>
+      <h2>С днём рождения!</h2>
+      <p class="intro">Пусть сегодня будет много поводов улыбаться, а впереди ждёт ещё больше красивых моментов.</p>
+      <div class="letter">
+        <p>Знаешь, иногда знакомство с человеком становится одним из тех приятных событий, которые совсем не ожидаешь.</p>
+        <p>Мне правда нравится наше общение, и я рад, что мы познакомились. Надеюсь, впереди у тебя будет много счастливых дней, искренних улыбок и людей, рядом с которыми легко быть собой.</p>
+        <p>Желаю, чтобы мечты постепенно становились планами, а планы — приятными воспоминаниями. Оставайся такой же замечательной!</p>
+        <p class="signature">С теплом, от человека, которому приятно с тобой общаться <span class="tiny-heart">♡</span></p>
+      </div>
+      <p class="final-note">Пусть этот день будет таким же чудесным, как ты.</p>
+    </section>
+
+    <footer>сделано с теплом · специально для тебя ♡</footer>
+  </main>
+
+  <script>
+    const openButton = document.getElementById('openGift');
+    const wishSection = document.getElementById('wishSection');
+
+    openButton.addEventListener('click', () => {
+      wishSection.classList.remove('hidden');
+      wishSection.classList.add('reveal');
+      openButton.textContent = 'Сюрприз открыт ♡';
+      openButton.disabled = true;
+      wishSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      makePetals();
+    });
+
+    function makePetals() {
+      const symbols = ['✿', '❀', '♡'];
+      for (let i = 0; i < 16; i++) {
+        const petal = document.createElement('span');
+        petal.className = 'petal';
+        petal.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        petal.style.left = Math.random() * 100 + 'vw';
+        petal.style.fontSize = (12 + Math.random() * 12) + 'px';
+        petal.style.animationDuration = (5 + Math.random() * 4) + 's';
+        petal.style.setProperty('--drift', (Math.random() * 140 - 70) + 'px');
+        document.body.appendChild(petal);
+        setTimeout(() => petal.remove(), 9500);
+      }
+    }
+  </script>
+</body>
+</html>
